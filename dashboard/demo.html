@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experimentación en vivo · FraudLab</title>
+  <link rel="stylesheet" href="/demo.css">
+  <script src="/demo-motion.js" defer></script>
+  <script src="/demo.js" defer></script>
+</head>
+<body>
+  <aside class="rail">
+    <a href="/" class="brand"><span class="mark" aria-hidden="true">FL</span><span>FraudLab<small>Seminario de investigación</small></span></a>
+    <nav id="steps" aria-label="Objetivos específicos"></nav>
+  </aside>
+  <main>
+    <header class="top">
+      <span>DETECCIÓN DE FRAUDE / EXPOSICIÓN</span>
+      <button type="button" id="fullscreen">Pantalla completa</button>
+    </header>
+    <div class="page">
+      <header class="heading">
+        <div>
+          <h1>Experimentación en vivo</h1>
+          <p>De los CSV al puntaje explicado, con los cuatro modelos de la tesis.</p>
+        </div>
+        <form id="controls">
+          <label for="dataset">Dataset</label>
+          <select id="dataset"><option value="ieee">IEEE-CIS</option><option value="paysim">PaySim</option></select>
+          <button class="primary" id="start">Ejecutar demo</button>
+        </form>
+      </header>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <section class="stage" aria-labelledby="stage-title">
+        <header class="stage-head">
+          <div>
+            <p id="objective" class="objective"></p>
+            <h2 id="stage-title"></h2>
+          </div>
+          <div class="playback" id="playback" hidden aria-label="Reproducción de la escena">
+            <button type="button" id="play">Pausar</button>
+            <button type="button" id="replay">Repetir animación</button>
+          </div>
+        </header>
+        <div id="timeline" class="timeline" hidden>
+          <label for="position">Progreso</label>
+          <input id="position" type="range" min="0" max="1000" value="0">
+          <output id="clock" for="position">0,0 s</output>
+        </div>
+        <div id="stage-body" aria-live="off"></div>
+      </section>
+      <footer class="lower">
+        <details><summary>Qué decir al exponer</summary><p id="script"></p></details>
+        <button type="button" id="next">Siguiente objetivo</button>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

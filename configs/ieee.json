@@ -1,0 +1,79 @@
+{
+  "experiment": {
+    "name": "ieee",
+    "dataset": "ieee_cis",
+    "variant": "live_demo"
+  },
+  "data": {
+    "transaction_path": "data/raw/ieee_cis/train_transaction.csv",
+    "identity_path": "data/raw/ieee_cis/train_identity.csv",
+    "target": "isFraud",
+    "time_column": "TransactionDT",
+    "total_rows": 590540,
+    "missing_threshold": 0.95,
+    "exclude_features": [
+      "TransactionID",
+      "TransactionDT",
+      "isFraud",
+      "card_proxy",
+      "card_email_proxy",
+      "device_proxy",
+      "elapsed_days"
+    ],
+    "clip_value": 10,
+    "development_window": {
+      "min": 2592000,
+      "max": 2937599
+    },
+    "log_columns": [
+      "TransactionAmt"
+    ],
+    "add_missing_indicators": true,
+    "categorical_encoding": "onehot_frequency",
+    "max_categories": 16
+  },
+  "split": {
+    "method": "temporal",
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15,
+    "train_before": 2764800,
+    "test_from": 2851200
+  },
+  "graph": {
+    "entity_groups": [
+      [
+        "card_proxy"
+      ],
+      [
+        "card_email_proxy"
+      ],
+      [
+        "device_proxy"
+      ]
+    ],
+    "time_window_hours": 72,
+    "max_previous_neighbors": 3
+  },
+  "model": {
+    "hidden_dimension": 128,
+    "latent_dimension": 16,
+    "gnn_layers": 2,
+    "dropout": 0.15,
+    "attention": true,
+    "normalize_fusion": true
+  },
+  "training": {
+    "epochs": 3,
+    "batch_size": 1024,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "reconstruction_weight": 0.01,
+    "early_stopping_patience": 10,
+    "max_false_positives_per_1000": 10,
+    "seed": 42,
+    "positive_weight_cap": 20,
+    "inference_batch_size": 8192,
+    "ae_pretrain_epochs": 2
+  }
+}
